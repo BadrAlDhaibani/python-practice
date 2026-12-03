@@ -17,3 +17,14 @@ class Cart:
 
     def labels(self):
         return [label for label, _ in self._lines]
+
+    def __len__(self):
+        return len(self._lines)
+    
+    def __iter__(self):
+        return iter(self._lines)
+
+    def __contains__(self, x):
+        if x in self.labels():
+            return True
+    
